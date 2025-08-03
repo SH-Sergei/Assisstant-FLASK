@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ассистент по подготовке к переговорам</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <h1 class="chat-title">Ассистент по подготовке к переговорам</h1>
+    <div class="chat-container">
+        <div class="chat-box" id="chat-box">
+            {% for entry in chat_history %}
+                <div class="message user">
+                    <strong>Вы:</strong> <span>{{ entry.user_message | safe }}</span>
+                </div>
+                <div class="message llm" data-raw="{{ entry.llm_reply | escape }}">
+                    <strong>Ассистент:</strong> <span></span>
+                </div>
+            {% endfor %}
+        </div>
+        <form id="chat-form">
+            <input type="text" id="user-input" placeholder="Введите ваше сообщение..." required>
+            <button type="submit">Отправить</button>
+        </form>
+    </div>
+    <script src="/static/script.js"></script>
+    <script>
+        // Format existing LLM replies on page load
+        document.querySelectorAll('.message.llm').forEach(element => {
+            const rawReply = element.getAttribute('data-raw');
+            if (rawReply) {
+                const formattedReply = formatLLMResponse(rawReply);
+                element.querySelector('span').innerHTML = formattedReply;
+            }
+        });
+    </script>
+</body>
+</html>
